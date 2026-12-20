@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Club Deportivo - Reservas (Futbol, Basquet, Voley)",
+    "_postman_id": "c1d2e3f4-0000-0000-0000-clubdeportivo01",
+    "description": "Colección de pruebas API para el sistema de reservas deportivas. Bloque 1 - Sesiones 5 y 6.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar canchas",
+      "request": { "method": "GET", "url": { "raw": "http://localhost:8080/canchas", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["canchas"] } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+        "pm.test('Devuelve 3 canchas', function(){ var data = pm.response.json(); pm.expect(data.length).to.eql(3); });",
+        "pm.test('Incluye Futbol', function(){ var data = pm.response.json(); pm.expect(data[0].deporte).to.eql('Futbol'); });"
+      ], "type": "text/javascript" } }]
+    },
+    {
+      "name": "Obtener cancha Basquet (id=2)",
+      "request": { "method": "GET", "url": { "raw": "http://localhost:8080/canchas/2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["canchas","2"] } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+        "pm.test('Es Basquet', function(){ pm.expect(pm.response.json().deporte).to.eql('Basquet'); });"
+      ], "type": "text/javascript" } }]
+    },
+    {
+      "name": "Obtener cancha Voley (id=3)",
+      "request": { "method": "GET", "url": { "raw": "http://localhost:8080/canchas/3", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["canchas","3"] } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+        "pm.test('Es Voley', function(){ pm.expect(pm.response.json().deporte).to.eql('Voley'); });"
+      ], "type": "text/javascript" } }]
+    },
+    {
+      "name": "Reserva autorizada (deportista activo)",
+      "request": { "method": "GET", "url": { "raw": "http://localhost:8080/api/reservas/evaluar?idDeportista=1&cuposDisponibles=2&reservasActivas=0", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","reservas","evaluar"], "query": [
+        {"key":"idDeportista","value":"1"},{"key":"cuposDisponibles","value":"2"},{"key":"reservasActivas","value":"0"}
+      ] } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function(){ pm.response.to.have.status(200); });",
+        "pm.test('Mensaje AUTORIZADA', function(){ pm.expect(pm.response.text()).to.include('AUTORIZADA'); });"
+      ], "type": "text/javascript" } }]
+    },
+    {
+      "name": "Reserva denegada (deportista inactivo)",
+      "request": { "method": "GET", "url": { "raw": "http://localhost:8080/api/reservas/evaluar?idDeportista=2&cuposDisponibles=2&reservasActivas=0", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","reservas","evaluar"], "query": [
+        {"key":"idDeportista","value":"2"},{"key":"cuposDisponibles","value":"2"},{"key":"reservasActivas","value":"0"}
+      ] } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 400', function(){ pm.response.to.have.status(400); });",
+        "pm.test('Mensaje DENEGADA', function(){ pm.expect(pm.response.text()).to.include('DENEGADA'); });"
+      ], "type": "text/javascript" } }]
+    },
+    {
+      "name": "Reserva denegada (sin cupos)",
+      "request": { "method": "GET", "url": { "raw": "http://localhost:8080/api/reservas/evaluar?idDeportista=3&cuposDisponibles=0&reservasActivas=0", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","reservas","evaluar"], "query": [
+        {"key":"idDeportista","value":"3"},{"key":"cuposDisponibles","value":"0"},{"key":"reservasActivas","value":"0"}
+      ] } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 400', function(){ pm.response.to.have.status(400); });"
+      ], "type": "text/javascript" } }]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club Deportivo - Reservas</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">CD</span>
+      <div>
+        <p class="brand-name" id="brand-name">Club Deportivo</p>
+        <p class="brand-sub">Reservas de canchas</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Principal">
+      <a class="nav-link active" href="/" aria-current="page">Inicio</a>
+      <a class="nav-link" href="#canchas" id="link-canchas">Canchas</a>
+      <a class="nav-link" href="#reserva" id="link-reserva">Reservar</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Fútbol · Básquet · Vóley</p>
+      <h1 id="titulo-principal">Reserva tu cancha deportiva</h1>
+      <p class="lead">Elige tu deporte favorito, revisa la disponibilidad y reserva tu cancha en segundos.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Deportes</span></div>
+        <div class="stat"><span class="stat-num" id="stat-canchas">3</span><span class="stat-label">Canchas</span></div>
+        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Online</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="canchas" aria-labelledby="titulo-canchas">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="titulo-canchas">Nuestras canchas</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar por deporte">
+          <button class="filter-btn active" data-deporte="Todos" id="filtro-todos" aria-pressed="true">Todos</button>
+          <button class="filter-btn" data-deporte="Futbol" id="filtro-futbol" aria-pressed="false">Fútbol</button>
+          <button class="filter-btn" data-deporte="Basquet" id="filtro-basquet" aria-pressed="false">Básquet</button>
+          <button class="filter-btn" data-deporte="Voley" id="filtro-voley" aria-pressed="false">Vóley</button>
+        </div>
+      </div>
+      <p class="muted" id="contador-canchas" aria-live="polite">Mostrando 3 canchas</p>
+      <div class="grid" id="lista-canchas" aria-label="Lista de canchas">
+        <!-- cards renderizadas por JS -->
+      </div>
+      <p class="empty" id="mensaje-vacio" hidden>No hay canchas para el filtro seleccionado.</p>
+    </section>
+
+    <section class="section section-alt" id="reserva" aria-labelledby="titulo-reserva">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Reserva</p>
+          <h2 id="titulo-reserva">Reservar una cancha</h2>
+          <p class="muted">Completa los datos para evaluar la reserva según las reglas del club.</p>
+        </div>
+      </div>
+
+      <div class="form-layout">
+        <form class="card form-card" id="form-reserva" novalidate>
+          <div class="field">
+            <label for="deportista">Deportista</label>
+            <select id="deportista" name="deportista" required>
+              <option value="1">Luis Quispe (Fútbol) - Activo</option>
+              <option value="2">Ana Mamani (Básquet) - Inactiva</option>
+              <option value="3">Carlos Huanca (Vóley) - Activo</option>
+              <option value="99">Deportista no registrado</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cancha">Cancha</label>
+            <select id="cancha" name="cancha" required>
+              <option value="1">Cancha Municipal 1 (Fútbol)</option>
+              <option value="2">Coliseo Central (Básquet)</option>
+              <option value="3">Arena Juliaca (Vóley)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="cupos">Cupos disponibles</label>
+              <input type="number" id="cupos" name="cupos" min="0" value="2" required>
+            </div>
+            <div class="field">
+              <label for="reservasActivas">Reservas activas del deportista</label>
+              <input type="number" id="reservasActivas" name="reservasActivas" min="0" value="0" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nombreSolicitante">Nombre de quien reserva</label>
+            <input type="text" id="nombreSolicitante" name="nombreSolicitante" placeholder="Ej. Luis Quispe" required>
+            <p class="hint" id="hint-nombre">Ingresa tu nombre para registrar la solicitud.</p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary" id="btn-reservar">Evaluar reserva</button>
+            <button type="reset" class="btn-secondary" id="btn-limpiar">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <p class="eyebrow">Resultado</p>
+          <h3>Estado de la solicitud</h3>
+          <div id="resultado" class="resultado resultado-neutral">
+            Completa el formulario y presiona "Evaluar reserva".
+          </div>
+          <div class="rules">
+            <p class="rules-title">Regla del club</p>
+            <ul>
+              <li>Debe haber cupos disponibles.</li>
+              <li>El deportista debe estar activo.</li>
+              <li>Máximo 2 reservas activas por deportista.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Club Deportivo &middot; Fútbol, Básquet y Vóley &middot; Proyecto de Testing (Bloque 1 y 2)</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
