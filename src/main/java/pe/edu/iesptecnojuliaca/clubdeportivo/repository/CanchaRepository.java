@@ -4,6 +4,7 @@ import org.springframework.stereotype.Repository;
 import pe.edu.iesptecnojuliaca.clubdeportivo.model.Cancha;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Repository
 public class CanchaRepository {
@@ -23,5 +24,11 @@ public class CanchaRepository {
             return canchas.get(id - 1);
         }
         return null;
+    }
+
+    public List<Cancha> listarPorDeporte(String deporte) {
+        return canchas.stream()
+                .filter(c -> c.getDeporte().equalsIgnoreCase(deporte))
+                .collect(Collectors.toList());
     }
 }

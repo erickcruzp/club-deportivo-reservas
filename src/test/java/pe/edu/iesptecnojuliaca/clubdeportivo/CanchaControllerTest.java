@@ -39,4 +39,26 @@ public class CanchaControllerTest {
                 .andExpect(jsonPath("$.deporte").value("Voley"))
                 .andExpect(jsonPath("$.tipo").value("Arena"));
     }
+
+    @Test
+    void debeFiltrarCanchasPorDeporteFutbol() throws Exception {
+        mockMvc.perform(get("/canchas").param("deporte", "Futbol"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].deporte").value("Futbol"));
+    }
+
+    @Test
+    void debeFiltrarCanchasPorDeporteBasquet() throws Exception {
+        mockMvc.perform(get("/canchas").param("deporte", "Basquet"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].nombre").value("Coliseo Central"));
+    }
+
+    @Test
+    void debeResponder404ParaCanchaInexistente() throws Exception {
+        mockMvc.perform(get("/canchas/99"))
+                .andExpect(status().isNotFound());
+    }
 }

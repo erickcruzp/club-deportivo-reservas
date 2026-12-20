@@ -55,6 +55,7 @@ function configurarFormulario() {
   const form = document.getElementById('form-reserva');
   const resultado = document.getElementById('resultado');
   const nombre = document.getElementById('nombreSolicitante');
+  const btnCosto = document.getElementById('btn-costo');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -85,9 +86,34 @@ function configurarFormulario() {
     }
   });
 
+  btnCosto.addEventListener('click', async () => {
+    const idCancha = document.getElementById('cancha').value;
+    const horas = document.getElementById('horas').value;
+    const costoBox = document.getElementById('resultado-costo');
+    costoBox.className = 'resultado resultado-neutral';
+    costoBox.textContent = 'Calculando costo...';
+    try {
+      const res = await fetch(`/api/reservas/costo?idCancha=${encodeURIComponent(idCancha)}&horas=${encodeURIComponent(horas)}`);
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        costoBox.className = 'resultado resultado-ok';
+        costoBox.textContent = data.mensaje + ` (${horas} hora(s))`;
+      } else {
+        costoBox.className = 'resultado resultado-error';
+        costoBox.textContent = data.mensaje || 'No se pudo calcular el costo.';
+      }
+    } catch (err) {
+      costoBox.className = 'resultado resultado-error';
+      costoBox.textContent = 'No se pudo conectar con el servidor.';
+    }
+  });
+
   form.addEventListener('reset', () => {
     setTimeout(() => {
       mostrarResultado('neutral', 'Completa el formulario y presiona "Evaluar reserva".');
+      const costoBox = document.getElementById('resultado-costo');
+      costoBox.className = 'resultado resultado-neutral';
+      costoBox.textContent = 'Calcula el costo según la cancha y las horas.';
     }, 0);
   });
 }

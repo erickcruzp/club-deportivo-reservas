@@ -19,6 +19,13 @@ public class CanchaService {
         return canchaRepository.listar();
     }
 
+    public List<Cancha> listarPorDeporte(String deporte) {
+        if (deporte == null || deporte.isBlank() || deporte.equalsIgnoreCase("Todos")) {
+            return canchaRepository.listar();
+        }
+        return canchaRepository.listarPorDeporte(deporte);
+    }
+
     public Cancha obtenerCancha(int id) {
         return canchaRepository.buscarPorId(id);
     }

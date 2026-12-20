@@ -21,7 +21,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * Tema: reservas de canchas deportivas (Futbol, Basquet, Voley).
  *
  * Ejecutar: .\mvnw.cmd verify -Pe2e -Dheadless=true -Dbrowser=chrome
- * Navegadores soportados: chrome (default), edge.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -65,7 +64,7 @@ public class ReservaE2ETest {
         }
     }
 
-    // Sesión 7/8: smoke - carga la página y verifica título/encabezado
+    // Sesion 7/8: smoke - carga la pagina y verifica titulo/encabezado
     @Test
     @Order(1)
     void debeCargarPaginaPrincipal() {
@@ -75,7 +74,7 @@ public class ReservaE2ETest {
         assertTrue(h1.getText().contains("Reserva tu cancha deportiva"));
     }
 
-    // Sesión 9: localizadores (id, css, xpath) - catálogo muestra 3 canchas
+    // Sesion 9: localizadores (id, css, xpath) - catalogo muestra 3 canchas
     @Test
     @Order(2)
     void debeListarTresCanchas() {
@@ -83,51 +82,48 @@ public class ReservaE2ETest {
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.cssSelector(".cancha-card"), 0));
         int total = driver.findElements(By.cssSelector(".cancha-card")).size();
         assertEquals(3, total);
-        // localizar por id y por css
         WebElement contador = driver.findElement(By.id("contador-canchas"));
         assertTrue(contador.getText().contains("3"));
-        // xpath: primera tarjeta es Futbol
         WebElement primera = driver.findElement(By.xpath("(//article[contains(@class,'cancha-card')])[1]//span[contains(@class,'sport')]"));
         assertEquals("Futbol", primera.getText());
     }
 
-    // Sesión 10/11: interacciones + filtros por deporte
+    // Sesion 10/11: interacciones + filtros por deporte
     @Test
     @Order(3)
     void debeFiltrarCanchasPorDeporte() {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.cssSelector(".cancha-card"), 0));
 
-        // filtrar Basquet
         driver.findElement(By.id("filtro-basquet")).click();
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("contador-canchas"), "1"));
         assertEquals(1, driver.findElements(By.cssSelector(".cancha-card")).size());
         assertEquals("Basquet", driver.findElement(By.cssSelector(".cancha-card .sport")).getText());
 
-        // filtrar Voley
         driver.findElement(By.id("filtro-voley")).click();
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("contador-canchas"), "1"));
         assertEquals("Voley", driver.findElement(By.cssSelector(".cancha-card .sport")).getText());
 
-        // volver a Todos
         driver.findElement(By.id("filtro-todos")).click();
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("contador-canchas"), "3"));
         assertEquals(3, driver.findElements(By.cssSelector(".cancha-card")).size());
     }
 
-    // Sesión 10: interacción formulario - reserva AUTORIZADA (deportista activo)
+    // Sesion 10: interaccion formulario - reserva AUTORIZADA (deportista activo)
     @Test
     @Order(4)
     void debeAutorizarReservaDeportistaActivo() {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
 
-        new Select(driver.findElement(By.id("deportista"))).selectByValue("1"); // Luis Quispe (Futbol) activo
-        new Select(driver.findElement(By.id("cancha"))).selectByValue("1");      // Cancha Futbol
+        new Select(driver.findElement(By.id("deportista"))).selectByValue("1");
+        new Select(driver.findElement(By.id("cancha"))).selectByValue("1");
         WebElement cupos = driver.findElement(By.id("cupos"));
         cupos.clear(); cupos.sendKeys("2");
         WebElement reservas = driver.findElement(By.id("reservasActivas"));
         reservas.clear(); reservas.sendKeys("0");
+        WebElement horas = driver.findElement(By.id("horas"));
+        horas.clear(); horas.sendKeys("2");
         WebElement nombre = driver.findElement(By.id("nombreSolicitante"));
         nombre.clear(); nombre.sendKeys("Luis Quispe");
 
@@ -139,15 +135,15 @@ public class ReservaE2ETest {
         assertTrue(resultado.getText().contains("Luis Quispe"));
     }
 
-    // Sesión 12: espera explícita - reserva DENEGADA (deportista inactivo)
+    // Sesion 12: espera explicita - reserva DENEGADA (deportista inactivo)
     @Test
     @Order(5)
     void debeDenegarReservaDeportistaInactivo() {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
 
-        new Select(driver.findElement(By.id("deportista"))).selectByValue("2"); // Ana Mamani inactiva
-        new Select(driver.findElement(By.id("cancha"))).selectByValue("2");      // Basquet
+        new Select(driver.findElement(By.id("deportista"))).selectByValue("2");
+        new Select(driver.findElement(By.id("cancha"))).selectByValue("2");
         driver.findElement(By.id("cupos")).clear();
         driver.findElement(By.id("cupos")).sendKeys("2");
         driver.findElement(By.id("reservasActivas")).clear();
@@ -161,14 +157,13 @@ public class ReservaE2ETest {
         assertTrue(resultado.getText().contains("DENEGADA"));
     }
 
-    // Validación: no permite enviar sin nombre
+    // Validacion: no permite enviar sin nombre
     @Test
     @Order(6)
     void debeValidarNombreObligatorio() {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
 
-        // dejar nombre vacío y enviar
         WebElement nombre = driver.findElement(By.id("nombreSolicitante"));
         nombre.clear();
         driver.findElement(By.id("btn-reservar")).click();
@@ -185,8 +180,8 @@ public class ReservaE2ETest {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
 
-        new Select(driver.findElement(By.id("deportista"))).selectByValue("3"); // Carlos Huanca (Voley) activo
-        new Select(driver.findElement(By.id("cancha"))).selectByValue("3");      // Voley
+        new Select(driver.findElement(By.id("deportista"))).selectByValue("3");
+        new Select(driver.findElement(By.id("cancha"))).selectByValue("3");
         driver.findElement(By.id("cupos")).clear();
         driver.findElement(By.id("cupos")).sendKeys("1");
         driver.findElement(By.id("reservasActivas")).clear();
@@ -198,5 +193,22 @@ public class ReservaE2ETest {
         WebElement resultado = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado")));
         wait.until(ExpectedConditions.attributeContains(By.id("resultado"), "class", "resultado-ok"));
         assertTrue(resultado.getText().contains("AUTORIZADA"));
+    }
+
+    // Nueva mejora: calcular costo
+    @Test
+    @Order(8)
+    void debeCalcularCostoDeReserva() {
+        driver.get(baseUrl);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
+
+        new Select(driver.findElement(By.id("cancha"))).selectByValue("1"); // Futbol S/60
+        WebElement horas = driver.findElement(By.id("horas"));
+        horas.clear(); horas.sendKeys("2");
+        driver.findElement(By.id("btn-costo")).click();
+
+        WebElement costo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado-costo")));
+        wait.until(ExpectedConditions.attributeContains(By.id("resultado-costo"), "class", "resultado-ok"));
+        assertTrue(costo.getText().contains("120.00"));
     }
 }
