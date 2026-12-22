@@ -21,6 +21,17 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<!-- Sesion 15: JDBC + H2 para pruebas con base de datos -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-jdbc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -38,6 +49,13 @@
 			<version>4.33.0</version>
 			<scope>test</scope>
 		</dependency>
+		<!-- Sesion 14: TestNG + DataProvider -->
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<version>7.10.2</version>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
@@ -51,6 +69,7 @@
 				<configuration>
 					<excludes>
 						<exclude>**/*E2ETest.java</exclude>
+						<exclude>**/*NGTest.java</exclude>
 					</excludes>
 				</configuration>
 			</plugin>
@@ -79,6 +98,40 @@
 								</goals>
 							</execution>
 						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+
+		<!-- Sesion 14: ejecutar pruebas TestNG DataProvider: .\mvnw.cmd test -Ptestng -->
+		<profile>
+			<id>testng</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<includes>
+								<include>**/*NGTest.java</include>
+							</includes>
+							<excludes>
+								<exclude>**/*E2ETest.java</exclude>
+							</excludes>
+							<properties>
+								<property>
+									<name>junit</name>
+									<value>false</value>
+								</property>
+							</properties>
+						</configuration>
+						<dependencies>
+							<dependency>
+								<groupId>org.apache.maven.surefire</groupId>
+								<artifactId>surefire-testng</artifactId>
+								<version>3.5.4</version>
+							</dependency>
+						</dependencies>
 					</plugin>
 				</plugins>
 			</build>

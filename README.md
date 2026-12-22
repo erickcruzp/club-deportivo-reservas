@@ -1,66 +1,49 @@
-# Club Deportivo - Sistema de Reservas (Bloque 1)
+# Club Deportivo - SPORTZONE (Futbol, Basquet, Voley)
 
-Proyecto base para la Unidad Didáctica **Testing y Automatización de Pruebas Funcionales** (IV ciclo, 2026-II).
-Tema: reservas de canchas deportivas (**Fútbol, Básquet y Vóley**).
+Proyecto academico de la UD **Testing y Automatizacion de Pruebas Funcionales**.
+Incluye frontend web SPORTZONE + API REST Spring Boot + pruebas (JUnit, MockMvc, Selenium E2E, POM, TestNG DataProvider, H2/JdbcTemplate).
 
-## Stack
-- Java 21, Spring Boot 4.0.8 (spring-boot-starter-webmvc)
-- JUnit 5 (jupiter), Spring Boot Test / MockMvc
-- Maven (wrapper incluido)
+## Como ejecutar
+1. Pruebas JUnit + BD (Sesiones 3,4,6,15):
+   ```bash
+   .\mvnw.cmd test
+   ```
+2. Pruebas TestNG + DataProvider (Sesion 14):
+   ```bash
+   .\mvnw.cmd test -Ptestng
+   ```
+3. Pruebas E2E Selenium + POM (Sesiones 12-13):
+   ```bash
+   .\mvnw.cmd verify -Pe2e -Dheadless=true -Dbrowser=chrome
+   ```
+4. Levantar la app y ver el index:
+   ```bash
+   .\mvnw.cmd spring-boot:run
+   ```
+   Abrir: `http://localhost:8080/`
+
+## Endpoints
+- `GET /canchas` (filtro: `?deporte=Futbol|Basquet|Voley`)
+- `GET /canchas/{id}`
+- `GET /api/reservas/evaluar?idDeportista=1&cuposDisponibles=2&reservasActivas=0`
+- `GET /api/reservas/costo?idCancha=1&horas=2`
+- `GET /api/reservas/detalle?idDeportista=1&idCancha=1&horas=2`
 
 ## Estructura
-- `model/` -> `Cancha`, `Deportista`
-- `repository/` -> datos en memoria (lista fija de canchas y deportistas)
-- `service/` -> `CanchaService`, `ReservaService` (regla de negocio de reservas)
-- `controller/` -> API REST (`/canchas`, `/api/reservas/evaluar`)
-- `src/main/resources/static/` -> UI web (catálogo + formulario de reserva)
-- `src/test/` -> unitarias + integración (MockMvc) + E2E Selenium (`*E2ETest`)
-- `postman/` -> colección Postman/Newman
+- `src/main/resources/static/`: frontend SPORTZONE (`index.html`, `styles.css`, `app.js`)
+- `src/main/java/.../controller|service|repository|model|dto`: backend
+- `src/main/resources/schema.sql`, `data.sql`: BD H2 en memoria
+- `src/test/java/...`: JUnit 5 + MockMvc + BD
+- `src/test/java/.../e2e/`: Selenium E2E y POM (`pages/BasePage`, `HomePage`, `ReservaPOME2ETest`)
+- `src/test/java/.../ReservaServiceNGTest.java`: TestNG + DataProvider
+- `postman/club-deportivo.postman_collection.json`: coleccion Postman/Newman
+- `docs/bloque-1`, `docs/bloque-2`, `docs/bloque-3`: evidencias
 
-## Ejecutar pruebas
-```bash
-.\mvnw.cmd test
-```
+## Mapeo con el silabo
+- **Bloque 1 (1-6):** plan/casos, JUnit AAA, MockMvc, Postman/Newman, mini-sistema. Ver `docs/bloque-1/`.
+- **Bloque 2 (7-12):** UI web, localizadores, Selenium WebDriver, waits, validaciones, E2E. Ver `docs/bloque-2/`.
+- **Bloque 3 (13-16):** Page Object Model (POM), TestNG + DataProvider, pruebas con BD H2/JdbcTemplate, proyecto final integrado. Ver `docs/bloque-3/`.
 
-## Ejecutar la aplicación
-```bash
-.\mvnw.cmd spring-boot:run
-```
-Endpoints:
-- `GET /canchas` - lista de canchas (Futbol, Basquet, Voley)
-- `GET /canchas/{id}` - detalle de cancha
-- `GET /api/reservas/evaluar?idDeportista=1&cuposDisponibles=2&reservasActivas=0`
-
-## Plan de trabajo en 2 bloques (6 + 6) - según sílabo
-
-### Bloque 1 (Sesiones 1 a 6) - Fundamentos y diseño de pruebas
-| Sesión | Tema (sílabo) | Entregable en este proyecto |
-|---:|---|---|
-| 1 | Introducción a QA/QC/Testing, tipos de pruebas y automatización | `docs/bloque-1/sesion-01-qa-fundamentos.md` (conceptos y alcance) |
-| 2 | Diseño de casos de prueba (caja negra, valores límite, particiones) | `docs/bloque-1/sesion-02-casos-prueba.md` (casos CP01-CP08) |
-| 3 | Método del camino básico y cobertura de código | `docs/bloque-1/sesion-03-camino-basico.md` (grafo/CC de `ReservaService.puedeReservar`) |
-| 4 | Pruebas unitarias (Arrange-Act-Assert) con JUnit 5 | `ReservaServiceTest`, `CanchaServiceTest` |
-| 5 | Pruebas de integración y API (Postman) | `CanchaControllerIT`, `ReservaControllerIT`, colección Postman |
-| 6 | Scripts y colecciones en Postman, automatizar con Newman | `postman/club-deportivo.postman_collection.json` + comando Newman |
-
-### Bloque 2 (Sesiones 7 a 12) - Automatización funcional con Selenium (implementado)
-| Sesión | Tema (sílabo) | Entregable en este proyecto |
-|---:|---|---|
-| 7 | Intro a pruebas funcionales / Selenium IDE | Flujo funcional documentado + equivalente automatizado |
-| 8 | Selenium WebDriver, instalación y cross-browser | `ReservaE2ETest` (Chrome/Edge, headless) con `-Pe2e` |
-| 9 | Localizadores (id, css, xpath) | Localizadores por id/css/xpath sobre catálogo y formulario |
-| 10 | Interacciones (clic, escribir, seleccionar) | Filtros por deporte + formulario de reserva |
-| 11 | Localizadores avanzados / select | `Select` para deportista/cancha + validación de tarjetas |
-| 12 | Esperas (implícitas/explícitas/fluidas) | `WebDriverWait` + `ExpectedConditions` (sin sleeps fijos) |
-
-Docs: `docs/bloque-2/`. UI: `src/main/resources/static/index.html`. Prueba: `src/test/java/.../e2e/ReservaE2ETest.java`.
-
-## Ejecutar pruebas E2E (Bloque 2)
-```bash
-.\mvnw.cmd verify -Pe2e -Dheadless=true -Dbrowser=chrome
-.\mvnw.cmd verify -Pe2e -Dheadless=true -Dbrowser=edge
-```
-Requiere Google Chrome o Microsoft Edge instalado (Selenium Manager descarga el driver automáticamente).
-
-## Regla de negocio probada
-Una reserva se **autoriza** cuando: hay cupos disponibles (`> 0`), el deportista está **activo** y tiene **menos de 2** reservas activas. En cualquier otro caso se **deniega**.
+Notas:
+- `*E2ETest` se ejecutan con `-Pe2e` (excluidas de `mvn test`).
+- `*NGTest` se ejecutan con `-Ptestng`.
