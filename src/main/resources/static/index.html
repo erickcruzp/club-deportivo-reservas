@@ -3,68 +3,328 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Club Deportivo - Reservas</title>
+  <meta name="description" content="SPORTZONE - Portal deportivo de básquet, vóley y fútbol. Reserva canchas, conoce reglas, noticias y más.">
+  <title>SPORTZONE | Vive la pasión del deporte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">CD</span>
-      <div>
-        <p class="brand-name" id="brand-name">Club Deportivo</p>
-        <p class="brand-sub">Reservas de canchas</p>
-      </div>
+  <!-- ==================== HEADER / NAV ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav-wrap">
+      <a class="logo" href="#inicio" id="logo-link" aria-label="SPORTZONE inicio">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#FF6A00" stroke-width="2"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" stroke="#FF6A00" stroke-width="1.5"/></svg>
+        </span>
+        <span class="logo-text">SPORT<span class="logo-accent">ZONE</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link active" href="#inicio" id="nav-inicio">Inicio</a></li>
+          <li><a class="nav-link" href="#basquet" id="nav-basquet">Básquet</a></li>
+          <li><a class="nav-link" href="#voley" id="nav-voley">Vóley</a></li>
+          <li><a class="nav-link" href="#futbol" id="nav-futbol">Fútbol</a></li>
+          <li><a class="nav-link" href="#noticias" id="nav-noticias">Noticias</a></li>
+          <li><a class="nav-link" href="#contacto" id="nav-contacto">Contacto</a></li>
+        </ul>
+        <a class="btn-nav-cta" href="#canchas" id="nav-reservar">Reservar cancha</a>
+      </nav>
     </div>
-    <nav class="nav" aria-label="Principal">
-      <a class="nav-link active" href="/" aria-current="page">Inicio</a>
-      <a class="nav-link" href="#canchas" id="link-canchas">Canchas</a>
-      <a class="nav-link" href="#reserva" id="link-reserva">Reservar</a>
-    </nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <p class="eyebrow">Fútbol · Básquet · Vóley</p>
-      <h1 id="titulo-principal">Reserva tu cancha deportiva</h1>
-      <p class="lead">Elige tu deporte favorito, revisa la disponibilidad y reserva tu cancha en segundos.</p>
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="inicio" aria-label="Portada principal">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?q=80&w=1600&auto=format&fit=crop" alt="Jugadores de básquet en acción en la cancha" class="hero-img">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" id="hero-eyebrow"><span class="line"></span> BÁSQUET · VÓLEY · FÚTBOL <span class="line"></span></p>
+      <h1 class="hero-title" id="hero-title">VIVE LA PASIÓN <br><span class="text-accent">DEL DEPORTE</span></h1>
+      <p class="hero-subtitle" id="hero-subtitle">Todo sobre básquet, vóley y fútbol en un solo lugar. Conoce, juega y reserva tu cancha.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#deportes" id="btn-explorar">EXPLORAR DEPORTES</a>
+        <a class="btn-outline" href="#canchas" id="btn-hero-reservar">Reservar cancha</a>
+      </div>
       <div class="hero-stats">
         <div class="stat"><span class="stat-num">3</span><span class="stat-label">Deportes</span></div>
         <div class="stat"><span class="stat-num" id="stat-canchas">3</span><span class="stat-label">Canchas</span></div>
-        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Online</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Pasión</span></div>
       </div>
-    </section>
+    </div>
+    <a class="scroll-indicator" href="#deportes" aria-label="Bajar a deportes" id="scroll-down">
+      <span>Descubre más</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+  </section>
 
-    <section class="section" id="canchas" aria-labelledby="titulo-canchas">
-      <div class="section-head">
+  <!-- ==================== PRESENTACIÓN 3 DEPORTES ==================== -->
+  <section class="section section-dark" id="deportes" aria-labelledby="deportes-title">
+    <div class="container">
+      <div class="section-header center">
+        <p class="eyebrow">Nuestras disciplinas</p>
+        <h2 class="section-title" id="deportes-title">ELIGE TU <span class="text-accent">DEPORTE</span></h2>
+        <p class="section-lead">Tres disciplinas, una sola pasión. Descubre lo mejor del básquet, vóley y fútbol.</p>
+      </div>
+      <div class="sports-grid">
+        <article class="sport-card" id="card-deporte-basquet">
+          <div class="sport-card-img">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=900&auto=format&fit=crop" alt="Balón de básquet entrando al aro" loading="lazy">
+            <div class="sport-card-overlay"></div>
+            <span class="sport-badge">🏀 BÁSQUET</span>
+          </div>
+          <div class="sport-card-body">
+            <h3>Básquetbol</h3>
+            <p>Velocidad, precisión y trabajo en equipo. Un deporte que se vive cada segundo en la cancha.</p>
+            <a class="card-link" href="#basquet" id="btn-ver-basquet">Ver más <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="sport-card" id="card-deporte-voley">
+          <div class="sport-card-img">
+            <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=900&auto=format&fit=crop" alt="Jugadores de vóley en un partido" loading="lazy">
+            <div class="sport-card-overlay"></div>
+            <span class="sport-badge">🏐 VÓLEY</span>
+          </div>
+          <div class="sport-card-body">
+            <h3>Vóleibol</h3>
+            <p>Saltos, remates y bloqueos. La emoción de no dejar caer el balón une a todo el equipo.</p>
+            <a class="card-link" href="#voley" id="btn-ver-voley">Ver más <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="sport-card" id="card-deporte-futbol">
+          <div class="sport-card-img">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=900&auto=format&fit=crop" alt="Balón de fútbol en el césped de un estadio" loading="lazy">
+            <div class="sport-card-overlay"></div>
+            <span class="sport-badge">⚽ FÚTBOL</span>
+          </div>
+          <div class="sport-card-body">
+            <h3>Fútbol</h3>
+            <p>El deporte rey. Pasión, estrategia y goles que hacen vibrar a millones en el mundo.</p>
+            <a class="card-link" href="#futbol" id="btn-ver-futbol">Ver más <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BÁSQUET ==================== -->
+  <section class="section section-light" id="basquet" aria-labelledby="basquet-title">
+    <div class="container">
+      <div class="sport-detail">
+        <div class="sport-detail-media">
+          <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?q=80&w=900&auto=format&fit=crop" alt="Jugador de básquet realizando un lanzamiento" loading="lazy" class="detail-img" id="img-basquet-main">
+          <div class="detail-badge">🏀</div>
+        </div>
+        <div class="sport-detail-content">
+          <p class="eyebrow">Disciplina</p>
+          <h2 class="section-title" id="basquet-title">BÁSQUET<span class="text-accent">BOL</span></h2>
+          <p class="detail-intro">El básquetbol es un deporte de equipo, jugado entre dos conjuntos de cinco jugadores cada uno. Nació en 1891 en Springfield, EE. UU., creado por James Naismith como una actividad deportiva bajo techo.</p>
+          <div class="info-grid">
+            <div class="info-item"><span class="info-icon">👥</span><div><strong>Jugadores</strong><p>5 por equipo en cancha</p></div></div>
+            <div class="info-item"><span class="info-icon">⏱️</span><div><strong>Duración</strong><p>4 cuartos de 10 o 12 min</p></div></div>
+            <div class="info-item"><span class="info-icon">📏</span><div><strong>Cancha</strong><p>28 m x 15 m</p></div></div>
+            <div class="info-item"><span class="info-icon">🎯</span><div><strong>Objetivo</strong><p>Encestar el balón en el aro</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-blocks">
+        <div class="detail-block">
+          <h3 class="block-title"><span class="block-icon">📜</span> Reglas fundamentales</h3>
+          <ul class="check-list">
+            <li>El balón se mueve botándolo (dribbling) o pasándolo; no se puede caminar con él sin botar.</li>
+            <li>Cada canasta vale 2 puntos, 3 si es desde fuera del arco, y 1 punto el tiro libre.</li>
+            <li>Un equipo tiene 24 segundos para intentar un lanzamiento al aro.</li>
+            <li>Se comete falta personal por contacto ilegal con un adversario.</li>
+            <li>Después de 5 faltas personales, un jugador queda fuera del partido.</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h3 class="block-title"><span class="block-icon">🏃</span> Posiciones y fundamentos</h3>
+          <div class="tags-wrap">
+            <span class="tag">Base (Point Guard)</span>
+            <span class="tag">Escolta (Shooting Guard)</span>
+            <span class="tag">Alero (Small Forward)</span>
+            <span class="tag">Ala-Pívot (Power Forward)</span>
+            <span class="tag">Pívot (Center)</span>
+          </div>
+          <p class="mt-12"><strong>Fundamentos técnicos:</strong> dribling, pase, lanzamiento, defensa y rebote.</p>
+          <p class="mt-8"><strong>Competiciones destacadas:</strong> NBA, FIBA World Cup, Euroliga, Juegos Olímpicos.</p>
+          <p class="mt-8"><strong>Jugadores destacados:</strong> Michael Jordan, LeBron James, Kobe Bryant, Stephen Curry.</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-title">Galería de Básquet</h3>
+      <div class="gallery" id="galeria-basquet">
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=700&auto=format&fit=crop" alt="Partido de básquet en estadio" loading="lazy"><figcaption>Partido en acción</figcaption></figure>
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?q=80&w=700&auto=format&fit=crop" alt="Aro de básquet visto desde abajo" loading="lazy"><figcaption>El aro</figcaption></figure>
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?q=80&w=700&auto=format&fit=crop" alt="Equipo de básquet reunido" loading="lazy"><figcaption>Trabajo en equipo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VÓLEY ==================== -->
+  <section class="section section-dark" id="voley" aria-labelledby="voley-title">
+    <div class="container">
+      <div class="sport-detail reverse">
+        <div class="sport-detail-media">
+          <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?q=80&w=900&auto=format&fit=crop" alt="Jugadora de vóley realizando un remate" loading="lazy" class="detail-img" id="img-voley-main">
+          <div class="detail-badge">🏐</div>
+        </div>
+        <div class="sport-detail-content">
+          <p class="eyebrow">Disciplina</p>
+          <h2 class="section-title" id="voley-title">VÓLEI<span class="text-accent">BOL</span></h2>
+          <p class="detail-intro">El vóleibol fue creado en 1895 por William G. Morgan en EE. UU. Es un deporte donde dos equipos se enfrentan separados por una red, buscando que el balón toque el suelo del campo rival.</p>
+          <div class="info-grid">
+            <div class="info-item"><span class="info-icon">👥</span><div><strong>Jugadores</strong><p>6 por equipo en cancha</p></div></div>
+            <div class="info-item"><span class="info-icon">⏱️</span><div><strong>Sets</strong><p>Al mejor de 5 sets (25 pts)</p></div></div>
+            <div class="info-item"><span class="info-icon">📏</span><div><strong>Cancha</strong><p>18 m x 9 m</p></div></div>
+            <div class="info-item"><span class="info-icon">🥅</span><div><strong>Red</strong><p>2.43 m (varones) / 2.24 m (damas)</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-blocks">
+        <div class="detail-block dark">
+          <h3 class="block-title"><span class="block-icon">📜</span> Reglas fundamentales</h3>
+          <ul class="check-list">
+            <li>El balón debe pasar por encima de la red y caer dentro del campo contrario.</li>
+            <li>Cada equipo puede dar máximo 3 toques antes de pasar el balón al otro lado.</li>
+            <li>Un jugador no puede tocar el balón dos veces consecutivas (excepto en bloqueo).</li>
+            <li>El saque se realiza desde detrás de la línea de fondo.</li>
+            <li>Se gana un set al llegar a 25 puntos con diferencia de 2.</li>
+          </ul>
+        </div>
+        <div class="detail-block dark">
+          <h3 class="block-title"><span class="block-icon">🏃</span> Posiciones y fundamentos</h3>
+          <div class="tags-wrap">
+            <span class="tag">Armador (Colocador)</span>
+            <span class="tag">Opuesto</span>
+            <span class="tag">Punta / Receptor</span>
+            <span class="tag">Central (Bloqueador)</span>
+            <span class="tag">Líbero</span>
+          </div>
+          <p class="mt-12"><strong>Fundamentos técnicos:</strong> saque, recepción, colocación, remate y bloqueo.</p>
+          <p class="mt-8"><strong>Competiciones destacadas:</strong> Liga de Naciones, Mundial FIVB, Juegos Olímpicos.</p>
+          <p class="mt-8"><strong>Equipos destacados:</strong> Brasil, Polonia, Italia, Serbia, Perú (referente sudamericano).</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-title">Galería de Vóley</h3>
+      <div class="gallery" id="galeria-voley">
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1553005746-9245ba190489?q=80&w=700&auto=format&fit=crop" alt="Vóley de playa al atardecer" loading="lazy"><figcaption>Vóley en la arena</figcaption></figure>
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?q=80&w=700&auto=format&fit=crop" alt="Balón de vóley cerca de la red" loading="lazy"><figcaption>En la red</figcaption></figure>
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1519315901367-f34ff9154487?q=80&w=700&auto=format&fit=crop" alt="Cancha de vóley lista para jugar" loading="lazy"><figcaption>La cancha</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FÚTBOL ==================== -->
+  <section class="section section-light" id="futbol" aria-labelledby="futbol-title">
+    <div class="container">
+      <div class="sport-detail">
+        <div class="sport-detail-media">
+          <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?q=80&w=900&auto=format&fit=crop" alt="Partido de fútbol en un estadio iluminado" loading="lazy" class="detail-img" id="img-futbol-main">
+          <div class="detail-badge">⚽</div>
+        </div>
+        <div class="sport-detail-content">
+          <p class="eyebrow">Disciplina</p>
+          <h2 class="section-title" id="futbol-title">FÚT<span class="text-accent">BOL</span></h2>
+          <p class="detail-intro">El fútbol es el deporte más popular del mundo. Sus orígenes modernos se consolidaron en Inglaterra en el siglo XIX. Dos equipos compiten por introducir el balón en la portería rival usando principalmente los pies.</p>
+          <div class="info-grid">
+            <div class="info-item"><span class="info-icon">👥</span><div><strong>Jugadores</strong><p>11 por equipo en cancha</p></div></div>
+            <div class="info-item"><span class="info-icon">⏱️</span><div><strong>Duración</strong><p>2 tiempos de 45 minutos</p></div></div>
+            <div class="info-item"><span class="info-icon">📏</span><div><strong>Cancha</strong><p>100-110 m x 64-75 m</p></div></div>
+            <div class="info-item"><span class="info-icon">🥅</span><div><strong>Objetivo</strong><p>Marcar más goles que el rival</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-blocks">
+        <div class="detail-block">
+          <h3 class="block-title"><span class="block-icon">📜</span> Reglas fundamentales</h3>
+          <ul class="check-list">
+            <li>No se puede tocar el balón con la mano o el brazo (excepto el arquero en su área).</li>
+            <li>El fuera de juego sanciona al atacante que está adelantado al momento del pase.</li>
+            <li>Las faltas pueden sancionarse con tiro libre, penal o tarjetas amarilla/roja.</li>
+            <li>El partido lo gana el equipo que anote más goles en el tiempo reglamentario.</li>
+            <li>El saque de banda, de esquina y de meta reanudan el juego según la situación.</li>
+          </ul>
+        </div>
+        <div class="detail-block">
+          <h3 class="block-title"><span class="block-icon">🏃</span> Posiciones y fundamentos</h3>
+          <div class="tags-wrap">
+            <span class="tag">Arquero</span>
+            <span class="tag">Defensa central</span>
+            <span class="tag">Lateral</span>
+            <span class="tag">Mediocampista</span>
+            <span class="tag">Delantero</span>
+          </div>
+          <p class="mt-12"><strong>Fundamentos técnicos:</strong> pase, control, regate, remate y defensa.</p>
+          <p class="mt-8"><strong>Competiciones destacadas:</strong> Copa del Mundo, UEFA Champions League, Copa Libertadores.</p>
+          <p class="mt-8"><strong>Jugadores destacados:</strong> Pelé, Diego Maradona, Lionel Messi, Cristiano Ronaldo.</p>
+        </div>
+      </div>
+
+      <h3 class="gallery-title">Galería de Fútbol</h3>
+      <div class="gallery" id="galeria-futbol">
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=700&auto=format&fit=crop" alt="Partido de fútbol visto desde la tribuna" loading="lazy"><figcaption>El estadio</figcaption></figure>
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?q=80&w=700&auto=format&fit=crop" alt="Jugadores de fútbol disputando el balón" loading="lazy"><figcaption>La disputa</figcaption></figure>
+        <figure class="gallery-item"><img src="https://images.unsplash.com/photo-1606925797300-0b35e9d1794e?q=80&w=700&auto=format&fit=crop" alt="Balón de fútbol en la cancha" loading="lazy"><figcaption>El balón</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CANCHAS / RESERVA (FUNCIONAL) ==================== -->
+  <section class="section section-dark" id="canchas" aria-labelledby="canchas-title">
+    <div class="container">
+      <div class="section-header">
         <div>
-          <p class="eyebrow">Catálogo</p>
-          <h2 id="titulo-canchas">Nuestras canchas</h2>
+          <p class="eyebrow">Reserva en línea</p>
+          <h2 class="section-title" id="canchas-title">NUESTRAS <span class="text-accent">CANCHAS</span></h2>
+          <p class="section-lead">Elige tu deporte, revisa la disponibilidad y reserva tu cancha en segundos.</p>
         </div>
         <div class="filters" role="group" aria-label="Filtrar por deporte">
           <button class="filter-btn active" data-deporte="Todos" id="filtro-todos" aria-pressed="true">Todos</button>
-          <button class="filter-btn" data-deporte="Futbol" id="filtro-futbol" aria-pressed="false">Fútbol</button>
-          <button class="filter-btn" data-deporte="Basquet" id="filtro-basquet" aria-pressed="false">Básquet</button>
-          <button class="filter-btn" data-deporte="Voley" id="filtro-voley" aria-pressed="false">Vóley</button>
-        </div>
-      </div>
-      <p class="muted" id="contador-canchas" aria-live="polite">Mostrando 3 canchas</p>
-      <div class="grid" id="lista-canchas" aria-label="Lista de canchas">
-        <!-- cards renderizadas por JS -->
-      </div>
-      <p class="empty" id="mensaje-vacio" hidden>No hay canchas para el filtro seleccionado.</p>
-    </section>
-
-    <section class="section section-alt" id="reserva" aria-labelledby="titulo-reserva">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Reserva</p>
-          <h2 id="titulo-reserva">Reservar una cancha</h2>
-          <p class="muted">Completa los datos para evaluar la reserva según las reglas del club.</p>
+          <button class="filter-btn" data-deporte="Futbol" id="filtro-futbol" aria-pressed="false">⚽ Fútbol</button>
+          <button class="filter-btn" data-deporte="Basquet" id="filtro-basquet" aria-pressed="false">🏀 Básquet</button>
+          <button class="filter-btn" data-deporte="Voley" id="filtro-voley" aria-pressed="false">🏐 Vóley</button>
         </div>
       </div>
 
-      <div class="form-layout">
-        <form class="card form-card" id="form-reserva" novalidate>
+      <p class="cancha-count" id="contador-canchas" aria-live="polite">Mostrando 3 canchas</p>
+      <div class="cancha-grid" id="lista-canchas" aria-label="Lista de canchas">
+        <!-- Renderizado por JS -->
+      </div>
+      <p class="empty-msg" id="mensaje-vacio" hidden>No hay canchas para el filtro seleccionado.</p>
+
+      <!-- Formulario de reserva -->
+      <div class="reserva-layout" id="reserva">
+        <div class="reserva-info">
+          <p class="eyebrow">Formulario</p>
+          <h3 class="reserva-title">Reserva tu <span class="text-accent">cancha</span></h3>
+          <p class="muted">Completa los datos para evaluar la reserva según las reglas del club. El sistema valida disponibilidad, estado del deportista y el límite de reservas.</p>
+          <div class="rules-box">
+            <h4 class="rules-title">Reglas del club</h4>
+            <ul class="rules-list">
+              <li><span class="rule-icon">✔</span> Debe haber cupos disponibles.</li>
+              <li><span class="rule-icon">✔</span> El deportista debe estar activo.</li>
+              <li><span class="rule-icon">✔</span> Máximo 2 reservas activas por deportista.</li>
+            </ul>
+          </div>
+          <div class="reserva-promo">
+            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?q=80&w=800&auto=format&fit=crop" alt="Balón deportivo en cancha" loading="lazy">
+          </div>
+        </div>
+
+        <form class="form-card" id="form-reserva" novalidate>
           <div class="field">
             <label for="deportista">Deportista</label>
             <select id="deportista" name="deportista" required>
@@ -74,7 +334,6 @@
               <option value="99">Deportista no registrado</option>
             </select>
           </div>
-
           <div class="field">
             <label for="cancha">Cancha</label>
             <select id="cancha" name="cancha" required>
@@ -83,18 +342,16 @@
               <option value="3">Arena Juliaca (Vóley) - S/ 35/h</option>
             </select>
           </div>
-
           <div class="field-row">
             <div class="field">
               <label for="cupos">Cupos disponibles</label>
               <input type="number" id="cupos" name="cupos" min="0" value="2" required>
             </div>
             <div class="field">
-              <label for="reservasActivas">Reservas activas del deportista</label>
+              <label for="reservasActivas">Reservas activas</label>
               <input type="number" id="reservasActivas" name="reservasActivas" min="0" value="0" required>
             </div>
           </div>
-
           <div class="field-row">
             <div class="field">
               <label for="horas">Horas de reserva</label>
@@ -106,39 +363,240 @@
             </div>
           </div>
           <p class="hint" id="hint-nombre">Ingresa tu nombre y las horas para calcular el monto.</p>
-
           <div class="actions">
             <button type="submit" class="btn-primary" id="btn-reservar">Evaluar reserva</button>
-            <button type="button" class="btn-secondary" id="btn-costo">Calcular costo</button>
-            <button type="reset" class="btn-secondary" id="btn-limpiar">Limpiar</button>
+            <button type="button" class="btn-outline-dark" id="btn-costo">Calcular costo</button>
+            <button type="reset" class="btn-ghost" id="btn-limpiar">Limpiar</button>
+          </div>
+          <div class="result-box" aria-live="polite">
+            <p class="result-label">Resultado de la reserva</p>
+            <div id="resultado" class="resultado resultado-neutral">Completa el formulario y presiona "Evaluar reserva".</div>
+            <p class="result-label mt-12">Costo estimado</p>
+            <div id="resultado-costo" class="resultado resultado-neutral">Calcula el costo según la cancha y las horas.</div>
           </div>
         </form>
+      </div>
+    </div>
+  </section>
 
-        <div class="card result-card" aria-live="polite">
-          <p class="eyebrow">Resultado</p>
-          <h3>Estado de la solicitud</h3>
-          <div id="resultado" class="resultado resultado-neutral">
-            Completa el formulario y presiona "Evaluar reserva".
+  <!-- ==================== NOTICIAS ==================== -->
+  <section class="section section-light" id="noticias" aria-labelledby="noticias-title">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Actualidad deportiva</p>
+          <h2 class="section-title" id="noticias-title">NOTICIAS <span class="text-accent">DESTACADAS</span></h2>
+          <p class="section-lead">Mantente al día con lo último del mundo deportivo. (Contenido de ejemplo con fines académicos).</p>
+        </div>
+        <div class="news-filters">
+          <label class="search-label" for="buscador-noticias">Buscar</label>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="buscador-noticias" name="buscador-noticias" class="search-input" placeholder="Buscar noticia..." autocomplete="off">
           </div>
-          <div id="resultado-costo" class="resultado resultado-neutral" aria-live="polite">
-            Calcula el costo según la cancha y las horas.
-          </div>
-          <div class="rules">
-            <p class="rules-title">Regla del club</p>
-            <ul>
-              <li>Debe haber cupos disponibles.</li>
-              <li>El deportista debe estar activo.</li>
-              <li>Máximo 2 reservas activas por deportista.</li>
-            </ul>
-          </div>
+          <label class="search-label" for="filtro-noticia-deporte">Deporte</label>
+          <select id="filtro-noticia-deporte" name="filtro-noticia-deporte" class="filter-select">
+            <option value="todos">Todos</option>
+            <option value="basquet">Básquet</option>
+            <option value="voley">Vóley</option>
+            <option value="futbol">Fútbol</option>
+          </select>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <p>Club Deportivo &middot; Fútbol, Básquet y Vóley &middot; Proyecto de Testing (Bloque 1 y 2)</p>
+      <div class="news-grid" id="news-grid">
+        <article class="news-card" data-deporte="futbol" data-id="n1" id="news-card-1">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=900&auto=format&fit=crop" alt="Estadio de fútbol lleno de aficionados" loading="lazy">
+            <span class="news-tag tag-futbol">Fútbol</span>
+          </div>
+          <div class="news-body">
+            <p class="news-meta"><span class="news-date">10 Abr 2026</span> · <span class="news-type">Ejemplo</span></p>
+            <h3 class="news-title">La preparación física: clave para un gran torneo</h3>
+            <p class="news-desc">Conoce cómo los equipos organizan su pretemporada para llegar en óptimas condiciones a las competencias más importantes.</p>
+            <button class="btn-read" id="btn-leer-1" data-target="n1">Leer más</button>
+            <p class="news-more" id="news-more-1" hidden>Contenido de ejemplo: una buena preparación incluye resistencia, fuerza, táctica y trabajo en equipo. Los cuerpos técnicos planifican microciclos para cuidar el rendimiento de cada jugador.</p>
+          </div>
+        </article>
+
+        <article class="news-card" data-deporte="basquet" data-id="n2" id="news-card-2">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=900&auto=format&fit=crop" alt="Jugadores de básquet en pleno partido" loading="lazy">
+            <span class="news-tag tag-basquet">Básquet</span>
+          </div>
+          <div class="news-body">
+            <p class="news-meta"><span class="news-date">08 Abr 2026</span> · <span class="news-type">Ejemplo</span></p>
+            <h3 class="news-title">Fundamentos del tiro: técnica y precisión</h3>
+            <p class="news-desc">El lanzamiento efectivo combina postura, coordinación y práctica constante. Repasamos los puntos clave para mejorar tu tiro.</p>
+            <button class="btn-read" id="btn-leer-2" data-target="n2">Leer más</button>
+            <p class="news-more" id="news-more-2" hidden>Contenido de ejemplo: la mecánica de tiro incluye la posición de pies, el agarre del balón, la elevación y el seguimiento (follow-through). La práctica repetida crea memoria muscular.</p>
+          </div>
+        </article>
+
+        <article class="news-card" data-deporte="voley" data-id="n3" id="news-card-3">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=900&auto=format&fit=crop" alt="Partido de vóley profesional" loading="lazy">
+            <span class="news-tag tag-voley">Vóley</span>
+          </div>
+          <div class="news-body">
+            <p class="news-meta"><span class="news-date">05 Abr 2026</span> · <span class="news-type">Ejemplo</span></p>
+            <h3 class="news-title">El bloqueo: la muralla del vóleibol</h3>
+            <p class="news-desc">Aprende por qué el bloqueo es una de las jugadas más espectaculares y decisivas dentro de la cancha de vóley.</p>
+            <button class="btn-read" id="btn-leer-3" data-target="n3">Leer más</button>
+            <p class="news-more" id="news-more-3" hidden>Contenido de ejemplo: un buen bloqueo requiere lectura del armador rival, salto en el tiempo justo y cierre de espacios con las manos. Es la primera línea de defensa.</p>
+          </div>
+        </article>
+
+        <article class="news-card" data-deporte="futbol" data-id="n4" id="news-card-4">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=900&auto=format&fit=crop" alt="Campo de fútbol verde" loading="lazy">
+            <span class="news-tag tag-futbol">Fútbol</span>
+          </div>
+          <div class="news-body">
+            <p class="news-meta"><span class="news-date">02 Abr 2026</span> · <span class="news-type">Ejemplo</span></p>
+            <h3 class="news-title">El trabajo en equipo gana partidos</h3>
+            <p class="news-desc">La táctica colectiva y la comunicación en la cancha son tan importantes como la habilidad individual de cada jugador.</p>
+            <button class="btn-read" id="btn-leer-4" data-target="n4">Leer más</button>
+            <p class="news-more" id="news-more-4" hidden>Contenido de ejemplo: los equipos exitosos combinan presión alta, transiciones rápidas y solidaridad defensiva. La confianza entre compañeros marca la diferencia.</p>
+          </div>
+        </article>
+
+        <article class="news-card" data-deporte="basquet" data-id="n5" id="news-card-5">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1474224017046-182ece80b263?q=80&w=900&auto=format&fit=crop" alt="Tablero de básquet al aire libre" loading="lazy">
+            <span class="news-tag tag-basquet">Básquet</span>
+          </div>
+          <div class="news-body">
+            <p class="news-meta"><span class="news-date">28 Mar 2026</span> · <span class="news-type">Ejemplo</span></p>
+            <h3 class="news-title">El básquet callejero: donde nace la pasión</h3>
+            <p class="news-desc">Las canchas urbanas son el punto de encuentro de jóvenes talentos que sueñan con llegar a lo más alto.</p>
+            <button class="btn-read" id="btn-leer-5" data-target="n5">Leer más</button>
+            <p class="news-more" id="news-more-5" hidden>Contenido de ejemplo: el streetball fomenta la creatividad, el uno contra uno y el amor por el juego. Muchos grandes jugadores dieron sus primeros pasos en canchas de barrio.</p>
+          </div>
+        </article>
+
+        <article class="news-card" data-deporte="voley" data-id="n6" id="news-card-6">
+          <div class="news-img">
+            <img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?q=80&w=900&auto=format&fit=crop" alt="Deportistas entrenando en gimnasio" loading="lazy">
+            <span class="news-tag tag-voley">Vóley</span>
+          </div>
+          <div class="news-body">
+            <p class="news-meta"><span class="news-date">25 Mar 2026</span> · <span class="news-type">Ejemplo</span></p>
+            <h3 class="news-title">Entrenamiento y salto: potencia en la red</h3>
+            <p class="news-desc">La preparación física específica ayuda a los voleibolistas a mejorar su salto y prevenir lesiones.</p>
+            <button class="btn-read" id="btn-leer-6" data-target="n6">Leer más</button>
+            <p class="news-more" id="news-more-6" hidden>Contenido de ejemplo: ejercicios pliométricos, fuerza de piernas y core estable son fundamentales para rematar y bloquear con mayor eficacia y seguridad.</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-msg" id="news-empty" hidden>No se encontraron noticias con ese filtro.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTO ==================== -->
+  <section class="section section-dark" id="contacto" aria-labelledby="contacto-title">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info">
+          <p class="eyebrow">Hablemos</p>
+          <h2 class="section-title" id="contacto-title">CONTÁC<span class="text-accent">TANOS</span></h2>
+          <p class="section-lead">¿Tienes dudas o quieres más información? Escríbenos y te responderemos pronto.</p>
+          <div class="contact-cards">
+            <div class="contact-card">
+              <span class="contact-card-icon">📍</span>
+              <div><strong>Ubicación</strong><p>Juliaca, Puno - Perú</p></div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-card-icon">🏟️</span>
+              <div><strong>Deportes</strong><p>Fútbol · Básquet · Vóley</p></div>
+            </div>
+            <div class="contact-card">
+              <span class="contact-card-icon">⏰</span>
+              <div><strong>Atención</strong><p>Lunes a Sábado: 8:00 am - 8:00 pm</p></div>
+            </div>
+          </div>
+          <div class="contact-banner">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=900&auto=format&fit=crop" alt="Ciclista deportivo en acción" loading="lazy">
+          </div>
+        </div>
+
+        <form class="form-card contact-form" id="form-contacto" novalidate>
+          <h3 class="form-title">Envíanos un mensaje</h3>
+          <div class="field">
+            <label for="contacto-nombre">Nombre completo <span class="req">*</span></label>
+            <input type="text" id="contacto-nombre" name="nombre" placeholder="Tu nombre completo" required>
+            <p class="field-error" id="error-nombre" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="contacto-email">Correo electrónico <span class="req">*</span></label>
+            <input type="email" id="contacto-email" name="email" placeholder="tucorreo@ejemplo.com" required>
+            <p class="field-error" id="error-email" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="contacto-deporte">Deporte favorito <span class="req">*</span></label>
+            <select id="contacto-deporte" name="deporteFavorito" required>
+              <option value="">Selecciona un deporte</option>
+              <option value="Basquet">Básquet</option>
+              <option value="Voley">Vóley</option>
+              <option value="Futbol">Fútbol</option>
+            </select>
+            <p class="field-error" id="error-deporte" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="contacto-mensaje">Mensaje <span class="req">*</span></label>
+            <textarea id="contacto-mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje..." required></textarea>
+            <p class="field-error" id="error-mensaje" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn-primary btn-block" id="btn-enviar-contacto">Enviar mensaje</button>
+          <div id="contacto-resultado" class="resultado resultado-neutral" aria-live="polite">Completa el formulario y presiona "Enviar mensaje".</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span class="logo-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#FF6A00" stroke-width="2"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20" stroke="#FF6A00" stroke-width="1.5"/></svg></span><span class="logo-text">SPORT<span class="logo-accent">ZONE</span></span></div>
+        <p>Tu portal deportivo para vivir la pasión del básquet, vóley y fútbol. Proyecto académico - Testing y Automatización de Pruebas Funcionales.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#basquet">Básquet</a></li>
+          <li><a href="#voley">Vóley</a></li>
+          <li><a href="#futbol">Fútbol</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Deportes</h4>
+        <ul>
+          <li><a href="#basquet">🏀 Básquetbol</a></li>
+          <li><a href="#voley">🏐 Vóleibol</a></li>
+          <li><a href="#futbol">⚽ Fútbol</a></li>
+          <li><a href="#canchas">Reservar cancha</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Proyecto</h4>
+        <p class="footer-small">Desarrollado para la UD Testing y Automatización de Pruebas Funcionales - IESTP Manuel Núñez Butrón.</p>
+        <p class="footer-small">Deportes: Fútbol, Básquet y Vóley.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 SPORTZONE. Todos los derechos reservados. (Contenido educativo de ejemplo)</p>
+        <p>Hecho con pasión por el deporte.</p>
+      </div>
+    </div>
   </footer>
+
+  <!-- Botón volver arriba -->
+  <button class="back-to-top" id="btn-volver-arriba" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
 
   <script src="/app.js"></script>
 </body>

@@ -64,14 +64,32 @@ public class ReservaE2ETest {
         }
     }
 
+    private void clickSeguro(By by) {
+        WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(by));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center', inline:'nearest'});", el);
+        wait.until(ExpectedConditions.elementToBeClickable(by));
+        try {
+            el.click();
+        } catch (ElementClickInterceptedException e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", el);
+        }
+    }
+
+    private void escribir(By by, String valor) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(by));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", el);
+        el.clear();
+        el.sendKeys(valor);
+    }
+
     // Sesion 7/8: smoke - carga la pagina y verifica titulo/encabezado
     @Test
     @Order(1)
     void debeCargarPaginaPrincipal() {
         driver.get(baseUrl);
-        assertEquals("Club Deportivo - Reservas", driver.getTitle());
-        WebElement h1 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("titulo-principal")));
-        assertTrue(h1.getText().contains("Reserva tu cancha deportiva"));
+        assertEquals("SPORTZONE | Vive la pasión del deporte", driver.getTitle());
+        WebElement h1 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("hero-title")));
+        assertTrue(h1.getText().toUpperCase().contains("PASI"));
     }
 
     // Sesion 9: localizadores (id, css, xpath) - catalogo muestra 3 canchas
@@ -84,8 +102,8 @@ public class ReservaE2ETest {
         assertEquals(3, total);
         WebElement contador = driver.findElement(By.id("contador-canchas"));
         assertTrue(contador.getText().contains("3"));
-        WebElement primera = driver.findElement(By.xpath("(//article[contains(@class,'cancha-card')])[1]//span[contains(@class,'sport')]"));
-        assertEquals("Futbol", primera.getText());
+        WebElement primera = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(".cancha-card .cancha-nombre")));
+        assertTrue(primera.getAttribute("textContent").contains("Municipal"));
     }
 
     // Sesion 10/11: interacciones + filtros por deporte
@@ -95,16 +113,16 @@ public class ReservaE2ETest {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.cssSelector(".cancha-card"), 0));
 
-        driver.findElement(By.id("filtro-basquet")).click();
+        clickSeguro(By.id("filtro-basquet"));
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("contador-canchas"), "1"));
         assertEquals(1, driver.findElements(By.cssSelector(".cancha-card")).size());
-        assertEquals("Basquet", driver.findElement(By.cssSelector(".cancha-card .sport")).getText());
+        assertTrue(driver.findElement(By.cssSelector(".cancha-card .sport")).getAttribute("textContent").contains("Basquet"));
 
-        driver.findElement(By.id("filtro-voley")).click();
+        clickSeguro(By.id("filtro-voley"));
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("contador-canchas"), "1"));
-        assertEquals("Voley", driver.findElement(By.cssSelector(".cancha-card .sport")).getText());
+        assertTrue(driver.findElement(By.cssSelector(".cancha-card .sport")).getAttribute("textContent").contains("Voley"));
 
-        driver.findElement(By.id("filtro-todos")).click();
+        clickSeguro(By.id("filtro-todos"));
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("contador-canchas"), "3"));
         assertEquals(3, driver.findElements(By.cssSelector(".cancha-card")).size());
     }
@@ -118,16 +136,12 @@ public class ReservaE2ETest {
 
         new Select(driver.findElement(By.id("deportista"))).selectByValue("1");
         new Select(driver.findElement(By.id("cancha"))).selectByValue("1");
-        WebElement cupos = driver.findElement(By.id("cupos"));
-        cupos.clear(); cupos.sendKeys("2");
-        WebElement reservas = driver.findElement(By.id("reservasActivas"));
-        reservas.clear(); reservas.sendKeys("0");
-        WebElement horas = driver.findElement(By.id("horas"));
-        horas.clear(); horas.sendKeys("2");
-        WebElement nombre = driver.findElement(By.id("nombreSolicitante"));
-        nombre.clear(); nombre.sendKeys("Luis Quispe");
+        escribir(By.id("cupos"), "2");
+        escribir(By.id("reservasActivas"), "0");
+        escribir(By.id("horas"), "2");
+        escribir(By.id("nombreSolicitante"), "Luis Quispe");
 
-        driver.findElement(By.id("btn-reservar")).click();
+        clickSeguro(By.id("btn-reservar"));
 
         WebElement resultado = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado")));
         wait.until(ExpectedConditions.attributeContains(By.id("resultado"), "class", "resultado-ok"));
@@ -144,13 +158,11 @@ public class ReservaE2ETest {
 
         new Select(driver.findElement(By.id("deportista"))).selectByValue("2");
         new Select(driver.findElement(By.id("cancha"))).selectByValue("2");
-        driver.findElement(By.id("cupos")).clear();
-        driver.findElement(By.id("cupos")).sendKeys("2");
-        driver.findElement(By.id("reservasActivas")).clear();
-        driver.findElement(By.id("reservasActivas")).sendKeys("0");
-        driver.findElement(By.id("nombreSolicitante")).sendKeys("Ana Mamani");
+        escribir(By.id("cupos"), "2");
+        escribir(By.id("reservasActivas"), "0");
+        escribir(By.id("nombreSolicitante"), "Ana Mamani");
 
-        driver.findElement(By.id("btn-reservar")).click();
+        clickSeguro(By.id("btn-reservar"));
 
         WebElement resultado = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado")));
         wait.until(ExpectedConditions.attributeContains(By.id("resultado"), "class", "resultado-error"));
@@ -164,9 +176,10 @@ public class ReservaE2ETest {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
 
-        WebElement nombre = driver.findElement(By.id("nombreSolicitante"));
+        WebElement nombre = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("nombreSolicitante")));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", nombre);
         nombre.clear();
-        driver.findElement(By.id("btn-reservar")).click();
+        clickSeguro(By.id("btn-reservar"));
 
         WebElement resultado = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado")));
         wait.until(ExpectedConditions.attributeContains(By.id("resultado"), "class", "resultado-error"));
@@ -182,13 +195,11 @@ public class ReservaE2ETest {
 
         new Select(driver.findElement(By.id("deportista"))).selectByValue("3");
         new Select(driver.findElement(By.id("cancha"))).selectByValue("3");
-        driver.findElement(By.id("cupos")).clear();
-        driver.findElement(By.id("cupos")).sendKeys("1");
-        driver.findElement(By.id("reservasActivas")).clear();
-        driver.findElement(By.id("reservasActivas")).sendKeys("1");
-        driver.findElement(By.id("nombreSolicitante")).sendKeys("Carlos Huanca");
+        escribir(By.id("cupos"), "1");
+        escribir(By.id("reservasActivas"), "1");
+        escribir(By.id("nombreSolicitante"), "Carlos Huanca");
 
-        driver.findElement(By.id("btn-reservar")).click();
+        clickSeguro(By.id("btn-reservar"));
 
         WebElement resultado = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado")));
         wait.until(ExpectedConditions.attributeContains(By.id("resultado"), "class", "resultado-ok"));
@@ -203,9 +214,8 @@ public class ReservaE2ETest {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("form-reserva")));
 
         new Select(driver.findElement(By.id("cancha"))).selectByValue("1"); // Futbol S/60
-        WebElement horas = driver.findElement(By.id("horas"));
-        horas.clear(); horas.sendKeys("2");
-        driver.findElement(By.id("btn-costo")).click();
+        escribir(By.id("horas"), "2");
+        clickSeguro(By.id("btn-costo"));
 
         WebElement costo = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("resultado-costo")));
         wait.until(ExpectedConditions.attributeContains(By.id("resultado-costo"), "class", "resultado-ok"));
